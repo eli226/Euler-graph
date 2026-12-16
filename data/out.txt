@@ -1,1 +1,0 @@
-Graph can't be Eulerian: Hierholzer: cycle doesn't cover all edges

@@ -9,7 +9,7 @@ class graph_rand {
     int m_vertex;
     int m_edges;
 public:
-    graph_rand(int vertex) : m_vertex(vertex) {
+    explicit graph_rand(int vertex) : m_vertex(vertex) {
         m_edges = (m_vertex * (m_vertex - 1))/2;
     }
     std::vector<std::vector<int>> genGraph() { //генерация маленьких графов
@@ -20,6 +20,7 @@ public:
         for (size_t i = 0; i < m_edges; ++i) {
             int v1 = dist(gen);
             int v2 = dist(gen);
+            if (v1 == v2) continue;
             newGraph[v1].push_back(v2);
             newGraph[v2].push_back(v1);
         }

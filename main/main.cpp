@@ -10,13 +10,12 @@ int main() {
     in.open("../data/data.txt");
     out.open("../data/out.txt");
 
-    std::vector<int> cycle;
-
     try {
         if (in.is_open() && out.is_open()) {
-            graph_rand rd(100);
+            graph_rand rd(10000);
             euler_graph obj(rd.genGraph());
             try {
+                std::vector<int> cycle;
                 obj.makeEulerian();
                 // auto t0 = std::chrono::steady_clock::now();
                 // cycle = obj.fleurysAlgorithm();
