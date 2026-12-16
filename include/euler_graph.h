@@ -16,7 +16,7 @@ class euler_graph {
     size_t iterations = 0;
     std::vector<std::vector<int>> m_graph;
 public:
-    euler_graph(std::ifstream& in) {
+    explicit euler_graph(std::ifstream& in) {
         int vert;
         if (in >> vert && vert > 0) {
             if (vert > 10000) throw std::logic_error("vertex > 10000");
@@ -33,6 +33,9 @@ public:
     void makeEulerian();
     std::vector<int> fleurysAlgorithm();
     std::vector<int> hierholzersAlgorithm();
+
+    size_t getIterations() const { return iterations; }
+    void resetIterations() { iterations = 0; }
 
 private:
     void read(std::ifstream& in, std::vector<std::vector<int>>& graph) const;
